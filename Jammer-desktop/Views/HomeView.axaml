@@ -75,7 +75,7 @@
                                RepeatCount="{x:Static lottie:Lottie.Infinity}">
                     <lottie:Lottie.Transitions>
                         <Transitions>
-                            <DoubleTransition Property="Opacity" Duration="0:0:0.7" Easing="CubicEaseInOut"/>
+                            <DoubleTransition Property="Opacity" Duration="0:0:0.3" Easing="CubicEaseInOut"/>
                         </Transitions>
                     </lottie:Lottie.Transitions>
                 </lottie:Lottie>
