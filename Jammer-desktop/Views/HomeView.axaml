@@ -165,7 +165,8 @@
                     BorderThickness="0"
                     Cursor="Hand"
                     HorizontalContentAlignment="Center"
-                    VerticalContentAlignment="Center">
+                    VerticalContentAlignment="Center"
+                    Click="AddServerButton_OnClick">
                 <PathIcon Width="13" Height="13"
                           Data="{markup:IconGeometry Icon=plus, IconType=regular}"/>
 

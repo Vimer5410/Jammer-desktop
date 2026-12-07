@@ -3,6 +3,7 @@
   <component name="AvaloniaProject">
     <option name="projectPerEditor">
       <map>
+        <entry key="Jammer-desktop/Views/AddServerWindow.axaml" value="Jammer-desktop/Jammer-desktop.csproj" />
         <entry key="Jammer-desktop/Views/GeneralView.axaml" value="Jammer-desktop/Jammer-desktop.csproj" />
         <entry key="Jammer-desktop/Views/GeneralViewModel.axaml" value="Jammer-desktop/Jammer-desktop.csproj" />
         <entry key="Jammer-desktop/Views/HomeView.axaml" value="Jammer-desktop/Jammer-desktop.csproj" />

@@ -138,4 +138,11 @@ public partial class HomeView : UserControl
     }
 
     #endregion
+
+    private void AddServerButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        var test = new AddServerWindow();
+        test.Show();
+
+    }
 }

@@ -1,0 +1,70 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:markup="clr-namespace:PhosphorIconsAvalonia.Markup;assembly=PhosphorIconsAvalonia"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        Height="150"
+        Width="350"
+        CanResize="False"
+        x:Class="Jammer_desktop.Views.AddServerWindow"
+        Title="AddServerWindow"
+        WindowDecorations="None"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        Foreground="#6E747F">
+    
+   <Window.Resources>
+       <!-- Фон обычный, при наведении и в фокусе -->
+       <SolidColorBrush x:Key="TextControlBackground" Color="#0E1013"></SolidColorBrush>
+       <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#0E1013"></SolidColorBrush>
+       <SolidColorBrush x:Key="TextControlBackgroundFocused" Color="#0E1013"></SolidColorBrush>
+
+
+       <!-- Рамка обычная, при наведении и в фокусе -->
+       <SolidColorBrush x:Key="TextControlBorderBrush" Color="#12FFFFFF"></SolidColorBrush>
+       <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#21FFFFFF"></SolidColorBrush>
+       <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#C9444A"></SolidColorBrush>
+
+
+       <!-- Текст обычный, при наведении и в фокусе -->
+       <SolidColorBrush x:Key="TextControlForeground" Color="#ECEEF2"></SolidColorBrush>
+       <SolidColorBrush x:Key="TextControlForegroundPointerOver" Color="#ECEEF2"></SolidColorBrush>
+       <SolidColorBrush x:Key="TextControlForegroundFocused" Color="#FFFFFF"></SolidColorBrush>
+   </Window.Resources>
+    
+    <Border CornerRadius="16" Background="#121418"
+            BorderBrush="#12FFFFFF" BorderThickness="1" ClipToBounds="True">
+        <Grid RowDefinitions="70, *" Margin="20,10,20,10">
+            
+            <TextBox Grid.Row="0" FontFamily="Cascadia Mono, Consolas, monospace" Height="45" CornerRadius="10" HorizontalContentAlignment="Left" VerticalContentAlignment="Center"  Watermark="Paste a jammer:// link">
+                <TextBox.InnerLeftContent>
+                    <PathIcon Width="11" Height="11" Margin="16,0,2,0" Data="{markup:IconGeometry Icon=link_simple, IconType=light}"/>
+                </TextBox.InnerLeftContent>
+            </TextBox>
+            
+            <Grid Grid.Row="1" ColumnDefinitions="230, *">
+                
+                <Button Grid.Column="0" Click="CloseButton_OnClick"
+                        Background="Transparent"
+                        HorizontalAlignment="Right"
+                        VerticalContentAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        Height="35" Width="70"
+                        CornerRadius="12"
+                        Content="Cancel" Cursor="hand"></Button>
+                
+                
+                <Button Grid.Column="1" Click="AddServerButton_OnClick"
+                        HorizontalAlignment="Right"
+                        VerticalContentAlignment="Center"
+                        HorizontalContentAlignment="Center"
+                        Height="35" Width="70"
+                        CornerRadius="12"
+                        Content="Add" Cursor="hand"></Button>
+            </Grid>
+            
+        </Grid>
+    </Border>
+    
+</Window>
