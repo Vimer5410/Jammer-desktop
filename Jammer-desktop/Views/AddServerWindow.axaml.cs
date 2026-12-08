@@ -22,4 +22,10 @@ public partial class AddServerWindow : Window
     {
         throw new System.NotImplementedException();
     }
+    
+    private void TitleDragArea_OnPointerPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
+    {
+        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+            BeginMoveDrag(e);
+    }
 }
