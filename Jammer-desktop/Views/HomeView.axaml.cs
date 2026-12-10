@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -28,9 +29,10 @@ public partial class HomeView : UserControl
 
     private static ILogger _clientTcpLogger = Log.ForContext("SourceContext", "Client-Tcp");
 
-    private static readonly string ipFilePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Jammer", "server-ip.txt");
+    private static readonly string jsonPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Jammer", "servers.json");
 
     private static bool isConnected;
+    private static List<Uri> links = new List<Uri>();
     
     
     static HomeView()
@@ -50,21 +52,27 @@ public partial class HomeView : UserControl
     public HomeView()
     {
         InitializeComponent();
-        
-        if (File.Exists(ipFilePath))
-        {
-            ServerComboBox.Items.Add(File.ReadAllText(ipFilePath));
-        }
-        else
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(ipFilePath));
-        }
-
+        Loaded += HomeView_OnLoad;
         ServerComboBox.SelectedIndex = 0;
 
         // консоль сама прокручивается к последней строке
         GuiLogSink.OnLog += (_, _) =>
             Dispatcher.UIThread.Post(() => LogScrollViewer.ScrollToEnd(), DispatcherPriority.Background);
+    }
+
+    private async void HomeView_OnLoad(object? sender, RoutedEventArgs e)
+    {
+        await RefreshServersList(jsonPath);
+    }
+    
+    public async Task RefreshServersList(string jsonPath)
+    {
+        links = await JammerLink.GetLinkFromJson(jsonPath);
+        ServerComboBox.Items.Clear();
+        for (int i = 0; i < links.Count; i++)
+        {
+            ServerComboBox.Items.Add(links[i].UserInfo);
+        }
     }
 
     private async void ConnectButton_OnClick(object? sender, RoutedEventArgs e)
@@ -82,7 +90,7 @@ public partial class HomeView : UserControl
         else
         {
             _serverIp = (string)ServerComboBox.SelectedItem;
-            File.WriteAllText(ipFilePath, _serverIp);
+            File.WriteAllText(jsonPath, _serverIp);
         
             var homeviewmodel = (HomeViewModel)DataContext;
             homeviewmodel._logText = "";
@@ -141,8 +149,7 @@ public partial class HomeView : UserControl
 
     private void AddServerButton_OnClick(object? sender, RoutedEventArgs e)
     {
-        var test = new AddServerWindow();
-        test.Show();
-
+        var addServerWindow = new AddServerWindow(this);
+        addServerWindow.Show();
     }
 }

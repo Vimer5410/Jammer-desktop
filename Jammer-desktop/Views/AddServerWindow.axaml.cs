@@ -1,16 +1,21 @@
-﻿using Avalonia;
+﻿using System;
+using System.IO;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Jammer_desktop.ViewModels;
+using Jammer.Core;
 
 namespace Jammer_desktop.Views;
 
 public partial class AddServerWindow : Window
 {
-    public AddServerWindow()
+    private readonly HomeView _homeView;
+    public AddServerWindow(HomeView homeView)
     {
         InitializeComponent();
+        _homeView = homeView;
     }
 
     private void CloseButton_OnClick(object? sender, RoutedEventArgs e)
@@ -18,9 +23,23 @@ public partial class AddServerWindow : Window
         Close();
     }
 
-    private void AddServerButton_OnClick(object? sender, RoutedEventArgs e)
+    private async void AddServerButton_OnClick(object? sender, RoutedEventArgs e)
     {
-        throw new System.NotImplementedException();
+        string directoryPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Jammer");
+        Directory.CreateDirectory(directoryPath);
+        string filePath = Path.Combine(directoryPath, "servers.json");
+        
+        try
+        {
+            await JammerLink.SaveLinkAsJson(new Uri(ServerlinkTextBox.Text), filePath);
+            
+            await _homeView.RefreshServersList(filePath);
+        }
+        catch (Exception exception)
+        {
+            Console.WriteLine(exception);
+            throw;
+        }
     }
     
     private void TitleDragArea_OnPointerPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
