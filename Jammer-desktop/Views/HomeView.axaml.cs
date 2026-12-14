@@ -25,27 +25,28 @@ public partial class HomeView : UserControl
 
     private static int _serverPort = 7777;
 
-    private static JammerClient client = new JammerClient();
+    private static JammerClient _client = new JammerClient();
 
     private static ILogger _clientTcpLogger = Log.ForContext("SourceContext", "Client-Tcp");
 
-    private static readonly string jsonPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Jammer", "servers.json");
+    private static readonly string _jsonPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Jammer", "servers.json");
 
-    private static bool isConnected;
-    private static List<Uri> links = new List<Uri>();
+    private static bool _isConnected;
+    
+    private static ServerSettings _serverSettings = new ServerSettings();
     
     
     static HomeView()
     {
         AppDomain.CurrentDomain.UnhandledException += async (sender, eventArgs) =>
         {
-            await client.DisconnectAsync();
+            await _client.DisconnectAsync();
         };
 
         //закрытие окна
         AppDomain.CurrentDomain.ProcessExit += async (sender, eventArgs) =>
         {
-            await client.DisconnectAsync();
+            await _client.DisconnectAsync();
         };
     }
     
@@ -53,7 +54,6 @@ public partial class HomeView : UserControl
     {
         InitializeComponent();
         Loaded += HomeView_OnLoad;
-        ServerComboBox.SelectedIndex = 0;
 
         // консоль сама прокручивается к последней строке
         GuiLogSink.OnLog += (_, _) =>
@@ -62,57 +62,61 @@ public partial class HomeView : UserControl
 
     private async void HomeView_OnLoad(object? sender, RoutedEventArgs e)
     {
-        await RefreshServersList(jsonPath);
+        await RefreshServersList(_jsonPath);
     }
     
     public async Task RefreshServersList(string jsonPath)
     {
-        links = await JammerLink.GetLinkFromJson(jsonPath);
+        _serverSettings = await JammerLink.GetServerSettigsFromJson(jsonPath);
         ServerComboBox.Items.Clear();
-        for (int i = 0; i < links.Count; i++)
+        for (int i = 0; i < _serverSettings.LinksList.Count; i++)
         {
-            ServerComboBox.Items.Add(links[i].UserInfo);
+            ServerComboBox.Items.Add(_serverSettings.LinksList[i].UserInfo);
         }
+        
+        ServerComboBox.SelectedItem = _serverSettings.LastConnectionLink?.UserInfo;
     }
+    //jammer://rbs@45.148.116.18:7777
 
     private async void ConnectButton_OnClick(object? sender, RoutedEventArgs e)
     {
         PulseRing();
-
-        if (isConnected)
+        
+        if (_isConnected)
         {
             RingHost.Classes.Remove("connected");
-            isConnected = false;
-            await client.DisconnectAsync();
+            _isConnected = false;
+            await _client.DisconnectAsync();
             ConnectButton.IsEnabled = true;
             ConnectButton.Content = "Connect";
         }
         else
         {
-            _serverIp = (string)ServerComboBox.SelectedItem;
-            File.WriteAllText(jsonPath, _serverIp);
-        
             var homeviewmodel = (HomeViewModel)DataContext;
             homeviewmodel._logText = "";
             ChangeButtonToInactive();
         
             try
             {
-                await client.ConfigureClientAsync(_serverIp, _serverPort);
-                isConnected = true;
+                await JammerLink.SetLastConnectionLink(_serverSettings, _serverSettings.LinksList[ServerComboBox.SelectedIndex], _jsonPath);
+            
+                (_,_serverIp, _serverPort) = JammerLink.GetValuesFromLink(_serverSettings.LastConnectionLink);
+                
+                await _client.ConfigureClientAsync(_serverIp, _serverPort);
+                _isConnected = true;
                 Dispatcher.UIThread.Post(() =>
                 {
                     ConnectButton.IsEnabled = true;
                     ConnectButton.Content = "Disconnect";
                     RingHost.Classes.Add("connected");
                 });    
-                await client.DataTransfer();
+                await _client.DataTransfer();
             }
             catch (Exception ex)
             {
                 _clientTcpLogger.Error("Ошибка: {Ex}", ex.Message);
-                await client.DisconnectAsync();
-                isConnected = false;
+                await _client.DisconnectAsync();
+                _isConnected = false;
                 ConnectButton.IsEnabled = true;
                 ConnectButton.Content = "Connect";            
             }
