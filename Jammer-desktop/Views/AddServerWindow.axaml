@@ -60,7 +60,7 @@
                               Data="{markup:IconGeometry Icon=link_simple, IconType=regular}"/>
                 </TextBox.InnerLeftContent>
             </TextBox>
-            <Button Grid.Column="1" Height="45" Width="60" Padding="0"
+            <Button Click="PasteLinkButton_OnClick" Grid.Column="1" Height="45" Width="60" Padding="0"
                     VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
                     Cursor="hand" CornerRadius="0,10,10,0" BorderThickness="1"
                     ToolTip.Tip="Paste link">

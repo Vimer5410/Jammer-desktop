@@ -2,6 +2,8 @@
 using System.IO;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
 using Jammer_desktop.ViewModels;
@@ -35,6 +37,8 @@ public partial class AddServerWindow : Window
             await JammerLink.SetLastConnectionLink(new Uri(ServerlinkTextBox.Text), filePath);
             
             await _homeView.RefreshServersList(filePath);
+            
+            Close();
         }
         catch (Exception exception)
         {
@@ -47,5 +51,10 @@ public partial class AddServerWindow : Window
     {
         if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
             BeginMoveDrag(e);
+    }
+
+    private void PasteLinkButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        ServerlinkTextBox.Text = Clipboard?.TryGetTextAsync().Result;
     }
 }
