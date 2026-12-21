@@ -1,4 +1,4 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -14,7 +14,8 @@
         TransparencyLevelHint="Transparent"
         Foreground="#6E747F"
         FontFamily="avares://Avalonia.Fonts.Inter/Assets#Inter"
-        FontSize="13">
+        FontSize="13"
+        WindowStartupLocation="CenterOwner">
 
     <Window.Styles>
         <Style Selector="TextBox.serverlink /template/ TextBlock#PART_Placeholder">
@@ -47,10 +48,10 @@
     
     <Border CornerRadius="16" Background="#121418"
             BorderBrush="#12FFFFFF" BorderThickness="1" ClipToBounds="True"  PointerPressed="TitleDragArea_OnPointerPressed">
-        <Grid RowDefinitions="70, *" Margin="20,10,20,10">
+        <Grid RowDefinitions="45,*,36" Margin="20,18,20,16">
             
             <Grid Grid.Row="0" ColumnDefinitions="*,60" Height="45" VerticalAlignment="Center">
-            <TextBox Grid.Column="0" Classes="serverlink" x:Name="ServerlinkTextBox"
+            <TextBox Grid.Column="0" Classes="serverlink" x:Name="ServerlinkTextBox" TextChanged="ServerlinkTextBox_OnTextChanged"
                      FontFamily="Cascadia Mono, Consolas, monospace" FontSize="13" FontWeight="Normal"
                      Height="45" CornerRadius="10,0,0,10" BorderThickness="1,1,0,1"
                      Padding="10,0,8,0" HorizontalContentAlignment="Left"
@@ -79,9 +80,18 @@
             </Button>
             </Grid>
             
-            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right"
+            <TextBlock Grid.Row="1" x:Name="InvalidLink_TextBlock"
+                       Text="Invalid jammer:// link"
+                       Foreground="#E39296"
+                       FontSize="14" FontWeight="Normal" LineHeight="16"
+                       Margin="5,5,0,0"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Left"
+                       IsHitTestVisible="False"
+                       IsVisible="False"/>
+
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right"
                         VerticalAlignment="Center" Spacing="8">
-                
                 <Button Click="CloseButton_OnClick"
                         Background="Transparent"
                         HorizontalAlignment="Right"

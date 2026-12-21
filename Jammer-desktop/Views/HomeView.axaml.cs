@@ -154,6 +154,6 @@ public partial class HomeView : UserControl
     private void AddServerButton_OnClick(object? sender, RoutedEventArgs e)
     {
         var addServerWindow = new AddServerWindow(this);
-        addServerWindow.Show();
+        addServerWindow.Show((Window)TopLevel.GetTopLevel(this)!);
     }
 }

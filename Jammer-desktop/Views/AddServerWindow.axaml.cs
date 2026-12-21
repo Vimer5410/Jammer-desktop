@@ -30,21 +30,29 @@ public partial class AddServerWindow : Window
         string directoryPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Jammer");
         Directory.CreateDirectory(directoryPath);
         string filePath = Path.Combine(directoryPath, "servers.json");
+
+        if (JammerLink.IsValidLink(ServerlinkTextBox.Text))
+        {
+            try
+            {
+                await JammerLink.SaveLinkAsJson(new Uri(ServerlinkTextBox.Text), filePath);
+                await JammerLink.SetLastConnectionLink(new Uri(ServerlinkTextBox.Text), filePath);
+            
+                await _homeView.RefreshServersList(filePath);
+            
+                Close();
+            }
+            catch (Exception exception)
+            {
+                Console.WriteLine(exception);
+                throw;
+            }
+        }
+        else
+        {
+            InvalidLink_TextBlock.IsVisible = true;
+        }
         
-        try
-        {
-            await JammerLink.SaveLinkAsJson(new Uri(ServerlinkTextBox.Text), filePath);
-            await JammerLink.SetLastConnectionLink(new Uri(ServerlinkTextBox.Text), filePath);
-            
-            await _homeView.RefreshServersList(filePath);
-            
-            Close();
-        }
-        catch (Exception exception)
-        {
-            Console.WriteLine(exception);
-            throw;
-        }
     }
     
     private void TitleDragArea_OnPointerPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
@@ -56,5 +64,10 @@ public partial class AddServerWindow : Window
     private void PasteLinkButton_OnClick(object? sender, RoutedEventArgs e)
     {
         ServerlinkTextBox.Text = Clipboard?.TryGetTextAsync().Result;
+    }
+
+    private void ServerlinkTextBox_OnTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        InvalidLink_TextBlock.IsVisible = false;
     }
 }
