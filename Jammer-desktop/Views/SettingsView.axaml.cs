@@ -37,4 +37,10 @@ public partial class SettingsView : UserControl
     {
         Process.Start(new ProcessStartInfo("https://github.com/Vimer5410/Jammer") { UseShellExecute = true });
     }
+
+    private void ServerManagementButton_OnClick(object? sender, RoutedEventArgs e)
+    {
+        var settingsViewModel = (SettingsViewModel)DataContext;
+        settingsViewModel.RouteToServerManagementPage();
+    }
 }

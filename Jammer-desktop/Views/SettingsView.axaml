@@ -44,6 +44,7 @@
         
         <StackPanel Margin="10,50,10,0" Spacing="10" IsVisible="{Binding CurrentPage, Converter={x:Static ObjectConverters.IsNull}}">
 
+            
 
         <Button Height="60" CornerRadius="8" Padding="16,0" Cursor="hand"
                 HorizontalAlignment="Stretch"
@@ -66,6 +67,31 @@
                           Width="16" Height="16"/>
             </Grid>
         </Button>
+            
+            
+            
+        <Button Height="60" CornerRadius="8" Padding="16,0" Cursor="hand"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                VerticalContentAlignment="Center"
+                Click="ServerManagementButton_OnClick">
+            
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <PathIcon Grid.Column="0" Classes="lead"
+                          Data="{pia:IconGeometry Icon=terminal_window, IconType=regular}"
+                          Width="23" Height="23"/>
+                
+                <TextBlock Grid.Column="1" Text="Управление сервером"
+                           FontSize="15" FontWeight="Medium"
+                           VerticalAlignment="Center" Margin="14,0,0,0"/>
+                
+                <PathIcon Grid.Column="2" Classes="caret"
+                          Data="{pia:IconGeometry Icon=caret_right, IconType=regular}"
+                          Width="16" Height="16"/>
+            </Grid>
+        </Button>      
+            
+            
 
         <Button Height="60" CornerRadius="8" Padding="16,0" Cursor="hand"
                 HorizontalAlignment="Stretch"
@@ -133,6 +159,8 @@
                           Width="16" Height="16"/>
             </Grid>
         </Button>
+            
+            
 
     </StackPanel>
     </Grid>
