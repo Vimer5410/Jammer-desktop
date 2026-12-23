@@ -37,7 +37,6 @@ public partial class AddServerWindow : Window
             {
                 await JammerLink.SaveLinkAsJson(new Uri(ServerlinkTextBox.Text), filePath);
                 await JammerLink.SetLastConnectionLink(new Uri(ServerlinkTextBox.Text), filePath);
-            
                 await _homeView.RefreshServersList(filePath);
             
                 Close();

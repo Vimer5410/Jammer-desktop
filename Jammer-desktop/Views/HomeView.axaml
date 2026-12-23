@@ -7,7 +7,8 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Jammer_desktop.Views.HomeView"
              xmlns:vm="using:Jammer_desktop.ViewModels"
-             x:DataType="vm:HomeViewModel">
+             x:DataType="vm:HomeViewModel"
+             xmlns:views="using:Jammer_desktop.Views">
     
     
     <UserControl.Styles>
@@ -27,12 +28,20 @@
         <Style Selector="Border.logcard:pointerover">
             <Setter Property="BorderBrush" Value="#21FFFFFF"/>
         </Style>
+        <Style Selector="ComboBoxItem">
+            <Setter Property="MinHeight" Value="40"/>
+            <Setter Property="Margin" Value="4,2"/>
+            <Setter Property="Padding" Value="12,2,6,2"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
     </UserControl.Styles>
     
     
     
     <UserControl.Styles>
-        <Style Selector="ComboBox /template/ PathIcon">
+        <Style Selector="ComboBox /template/ PathIcon#DropDownGlyph">
             <Setter Property="RenderTransform" Value="rotate(0deg)"/>
             <Setter Property="Transitions">
                 <Transitions>
@@ -40,7 +49,7 @@
                 </Transitions>
             </Setter>
         </Style>
-        <Style Selector="ComboBox:dropdownopen /template/ PathIcon">
+        <Style Selector="ComboBox:dropdownopen /template/ PathIcon#DropDownGlyph">
             <Setter Property="RenderTransform" Value="rotate(180deg)"/>
         </Style>
         <Style Selector="Border.serverlistcard:pointerover">
@@ -126,7 +135,8 @@
                       BorderThickness="1"
                       Padding="16,0,0,0"
                       FontSize="14"
-                      VerticalContentAlignment="Center">
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="ServerComboBox_OnSelectionChanged">
                 
                 <ComboBox.Resources>
                     
@@ -147,9 +157,64 @@
                     <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="#6E747F"/>
 
                     
+                    <SolidColorBrush x:Key="ComboBoxItemBackground" Color="Transparent"/>
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPointerOver" Color="#252930"/>
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundPressed" Color="#2D3139"/>
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelected" Color="#29232A"/>
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPointerOver" Color="#332930"/>
+                    <SolidColorBrush x:Key="ComboBoxItemBackgroundSelectedPressed" Color="#3B2C33"/>
+                    <SolidColorBrush x:Key="ComboBoxItemForeground" Color="#A3A8B2"/>
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundPointerOver" Color="#ECEEF2"/>
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundPressed" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundSelected" Color="#ECEEF2"/>
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPointerOver" Color="#FFFFFF"/>
+                    <SolidColorBrush x:Key="ComboBoxItemForegroundSelectedPressed" Color="#FFFFFF"/>
                     <SolidColorBrush x:Key="ComboBoxDropDownBackground" Color="#171A1F"/>
                     <SolidColorBrush x:Key="ComboBoxDropDownBorderBrush" Color="#12FFFFFF"/>
+                    
                 </ComboBox.Resources>
+                
+                <ComboBox.SelectionBoxItemTemplate>
+                    <DataTemplate x:DataType="views:ServerLink">
+                        <TextBlock Text="{Binding Link.UserInfo}" FontSize="14"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DataTemplate>
+                </ComboBox.SelectionBoxItemTemplate>
+
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="views:ServerLink">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" MinHeight="32">
+                            
+                            <TextBlock Grid.Column="0" Text="{Binding Link.UserInfo}" FontSize="15"
+                                       VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+
+                            <Button Grid.Column="1" Width="28" Height="28" Padding="0"
+                                    CornerRadius="7" BorderThickness="0"
+                                    VerticalAlignment="Center"
+                                    VerticalContentAlignment="Center"
+                                    HorizontalContentAlignment="Center"
+                                    Cursor="Hand" ToolTip.Tip="Remove server"
+                                    Click="DeleteServerButton_OnClick">
+                                
+                                <PathIcon Width="16" Height="16"
+                                          Data="{markup:IconGeometry Icon=trash, IconType=bold}"/>
+                                
+                                <Button.Resources>
+                                    <SolidColorBrush x:Key="ButtonBackground" Color="Transparent"/>
+                                    <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#26C9444A"/>
+                                    <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#40C9444A"/>
+                                    <SolidColorBrush x:Key="ButtonForeground" Color="#7F8590"/>
+                                    <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#F09A9E"/>
+                                    <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#FFB5B8"/>
+                                    <SolidColorBrush x:Key="ButtonBorderBrush" Color="Transparent"/>
+                                    <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="Transparent"/>
+                                    <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="Transparent"/>
+                                </Button.Resources>
+                            </Button>
+                        </Grid>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+                
             </ComboBox>
 
             
@@ -160,6 +225,7 @@
                     Margin="10,0,0,0"
                     Width="44"
                     Height="44"
+                    ToolTip.Tip="Add new server"
                     Padding="0"
                     CornerRadius="12"
                     BorderThickness="0"
