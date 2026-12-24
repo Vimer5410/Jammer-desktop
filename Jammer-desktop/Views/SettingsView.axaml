@@ -81,7 +81,7 @@
                           Data="{pia:IconGeometry Icon=terminal_window, IconType=regular}"
                           Width="23" Height="23"/>
                 
-                <TextBlock Grid.Column="1" Text="Управление сервером"
+                <TextBlock Grid.Column="1" Text="Мои сервера"
                            FontSize="15" FontWeight="Medium"
                            VerticalAlignment="Center" Margin="14,0,0,0"/>
                 
