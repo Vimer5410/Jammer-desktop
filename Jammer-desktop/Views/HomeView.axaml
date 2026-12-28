@@ -62,7 +62,7 @@
     <Grid RowDefinitions="216,Auto,*">
 
         <Grid Grid.Row="0">
-            <Grid x:Name="RingHost" Classes="ring" Width="140" Height="140" Margin="0,80,0,0"
+            <Grid x:Name="RingHost" Classes="ring" Classes.connected="{Binding IsRingHostConnect}" Width="140" Height="140" Margin="0,80,0,0"
                   HorizontalAlignment="Center" VerticalAlignment="Center">
 
                 <!-- Кольцо: серая версия всегда видна, цветная проявляется поверх неё при подключении -->
@@ -89,7 +89,8 @@
                     </lottie:Lottie.Transitions>
                 </lottie:Lottie>
 
-                <Button Content="Connect"
+                <Button Content="{Binding ConnectButtonText}"
+                        IsEnabled="{Binding ConnectButtonEnable}"
                         CornerRadius="100"
                         HorizontalContentAlignment="Center"
                         VerticalContentAlignment="Center"
@@ -128,6 +129,9 @@
               VerticalAlignment="Center" Classes="serverlistcard">
 
             <ComboBox x:Name="ServerComboBox"
+                      SelectedIndex="{Binding ServerComboBoxSelectedIndex}"
+                      SelectedItem="{Binding ServerComboBoxSelectedItem, Mode=TwoWay}"
+                      ItemsSource="{Binding ServerComboBoxItems}"
                       Grid.Column="0"
                       Height="44"
                       HorizontalAlignment="Stretch"
