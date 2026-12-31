@@ -71,15 +71,15 @@ public partial class HomeViewModel : ViewModelBase
         
         if (_isConnected)
         {
-            _isRingHostConnect = false;
+            IsRingHostConnect = false;
             _isConnected = false;
             await _client.DisconnectAsync();
-            _connectButtonEnable = true;
-            _connectButtonText = "Connect";
+            ConnectButtonEnable = true;
+            ConnectButtonText = "Connect";
         }
         else
         {
-            _logText = "";
+            LogText = "";
             ChangeButtonToInactive();
         
             try
@@ -92,9 +92,9 @@ public partial class HomeViewModel : ViewModelBase
                 _isConnected = true;
                 Dispatcher.UIThread.Post(() =>
                 {
-                    _connectButtonEnable = true;
-                    _connectButtonText = "Disconnect";
-                    _isRingHostConnect = true;  
+                    ConnectButtonEnable = true;
+                    ConnectButtonText = "Disconnect";
+                    IsRingHostConnect = true;  
                 });    
                 await _client.DataTransfer();
             }
@@ -103,8 +103,8 @@ public partial class HomeViewModel : ViewModelBase
                 _clientTcpLogger.Error("Ошибка: {Ex}", ex.Message);
                 await _client.DisconnectAsync();
                 _isConnected = false;
-                _connectButtonEnable = true;
-                _connectButtonText = "Connect";            
+                ConnectButtonEnable = true;
+                ConnectButtonText = "Connect";            
             }
         }
         
@@ -122,7 +122,7 @@ public partial class HomeViewModel : ViewModelBase
             
             if (link.Link.AbsoluteUri == _serverSettings.LastConnectionLink?.AbsoluteUri)
             {
-                _serverComboBoxSelectedItem = link;
+                ServerComboBoxSelectedItem = link;
             }
         }
     }
@@ -139,13 +139,17 @@ public partial class HomeViewModel : ViewModelBase
     public async void ServerComboBoxSelectionChange()
     {
         Uri jammerLink = (_serverComboBoxSelectedItem as ServerLink)?.Link;
+        if (jammerLink==null)
+        {
+            return;
+        }
         await JammerLink.SetLastConnectionLink(_serverSettings, jammerLink, _jsonPath);
     }
     
     
     private void ChangeButtonToInactive()
     {
-        _connectButtonEnable = false;
-        _connectButtonText = "Connecting...";
+        ConnectButtonEnable = false;
+        ConnectButtonText = "Connecting...";
     }
 }
